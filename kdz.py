@@ -76,15 +76,18 @@ print()
 def remove_from_end(head):
     value = head
     output_head = None
+    output_tail = None
     while value is not None:
+        if value[NEXT] is None:
+            break
         item_value = [value[VALUE], None]
         if output_head is None:
             output_head = item_value
+            output_tail = item_value
         else:
-            output_head[NEXT] = item_value
+            output_tail[NEXT] = item_value
+            output_tail = item_value
         value = value[NEXT]
-        if value[NEXT] is None:
-            break
     return output_head  # Я возвращаю здесь другую переменную вместо head,
     # чтоб не портить его для других функций
 
